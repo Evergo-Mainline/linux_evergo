@@ -124,8 +124,14 @@ static void efi_earlycon_scroll_up(const struct screen_info *si)
 static void efi_earlycon_write_char(u32 *dst, unsigned char c, unsigned int h,
 				    const struct screen_info *si)
 {
-	const u32 color_black = 0x00000000;
-	const u32 color_white = 0x00ffffff;
+	/*
+	 * The bootloader leaves the panel's OVL alpha blend enabled and the
+	 * 4th byte of every framebuffer pixel is the alpha channel, so the
+	 * upstream 0x00xxxxxx colours come out fully transparent on this
+	 * panel.  Keep the glyphs opaque with an 0xff alpha byte.
+	 */
+	const u32 color_black = 0xff000000;
+	const u32 color_white = 0xffffffff;
 	const u8 *src;
 	int m, n, bytes;
 	u8 x;
