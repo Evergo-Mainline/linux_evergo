@@ -50,7 +50,7 @@
 	.long	.Lefi_header_end - .L_head		// BaseOfCode
 
 	.quad	0					// ImageBase
-	.long	SEGMENT_ALIGN				// SectionAlignment
+	.long	SZ_2M					// SectionAlignment: keep the image MIN_KIMG_ALIGN aligned in the UEFI PE loader
 	.long	PECOFF_FILE_ALIGNMENT			// FileAlignment
 	.short	0					// MajorOperatingSystemVersion
 	.short	0					// MinorOperatingSystemVersion
