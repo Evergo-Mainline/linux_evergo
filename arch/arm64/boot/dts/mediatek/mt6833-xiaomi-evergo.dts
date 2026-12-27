@@ -2229,3 +2229,16 @@
 
 /* Camera: WL2866D rails, the MCLK and the S5KJN1 node. */
 #include "mt6833-evergo-camera.dtsi"
+
+/*
+ * The evergo UEFI firmware re-arms the TOPRGU watchdog (31 s) right before
+ * ExitBootServices, so Linux has to own it: mtk_wdt sees WDT_MODE.EN at
+ * probe, sets WDOG_HW_RUNNING and (CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED) the
+ * watchdog core keeps pinging it.  The initramfs feeds /dev/watchdog until
+ * switch_root (magic close disarms it) and evergo-watchdog.service takes
+ * over on the rootfs.  Without the driver there is no /dev/watchdog and the
+ * phone hard-resets right after systemd starts.
+ */
+&wdt {
+        status = "okay";
+};
