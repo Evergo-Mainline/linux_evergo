@@ -701,6 +701,17 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	xen_early_init();
 	efi_init();
+	/*
+	 * The EFI stub booted us with MMU and caches on, but
+	 * CONFIG_MT6833_EVERGO_FORCE_DT replaced __fdt_pointer with the
+	 * embedded tree before efi_init(), so the stub's uefi-mmap properties
+	 * are invisible and efi_enabled(EFI_BOOT) stays false.  The kernel
+	 * treats "MMU enabled at boot" without EFI as a firmware bug (WARN
+	 * here, panic in check_mmu_enabled_at_boot() at device_initcall_sync).
+	 * We knowingly run an EFI-stub boot off the embedded tree, so clear
+	 * the recorded state; nothing else reads it.
+	 */
+	mmu_enabled_at_boot = 0;
 
 	if (!efi_enabled(EFI_BOOT)) {
 		if ((u64)_text % MIN_KIMG_ALIGN)
