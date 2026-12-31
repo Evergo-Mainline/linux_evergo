@@ -33,7 +33,6 @@
 
 #include <video/mipi_display.h>
 
-#define K16A_DEFAULT_BRIGHTNESS		128
 #define K16A_LCD_DVDD_UV		1300000
 
 struct k16a;
@@ -353,10 +352,6 @@ static int k16a_enable(struct drm_panel *panel)
 
 	if (!ctx->backlight)
 		return 0;
-
-	/* bring-up default, so the panel lights up without userspace help */
-	if (!ctx->backlight->props.brightness)
-		ctx->backlight->props.brightness = K16A_DEFAULT_BRIGHTNESS;
 
 	ret = backlight_enable(ctx->backlight);
 	return ret;
