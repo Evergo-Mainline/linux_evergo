@@ -66,24 +66,10 @@
 	};
 
 	/*
-	 * LK reports the DRAM it trained in /memory of the tree it hands over, but
-	 * the kernel boots from the tree embedded here (see
-	 * CONFIG_MT6833_EVERGO_FORCE_DT), so that report is not what fills memblock.
-	 *
-	 * It is still read, though.  setup_arch() parses /memory out of the LK's
-	 * tree *before* swapping ours in (evergo_read_lk_dram()) and then drops
-	 * everything above it from memblock (evergo_trim_dram()).  That is what
-	 * lets one image run on every DRAM variant of this board -- 4 GiB, 6 GiB and
-	 * 8 GiB, the largest one it was ever built with.
-	 *
-	 * So the value below is a *ceiling*, not a measurement.  Declaring too much
-	 * is safe precisely because of the trim; declaring too little is not
-	 * fixable at run time, since memblock would simply never learn about the
-	 * rest.  Hence the largest size this board was ever built with.
-	 *
-	 * Cross-check on a running unit: this 8 GiB phone had the LK-placed
-	 * reservation at 0x2_3ffff000, i.e. 4 KiB below the 9 GiB boundary, which
-	 * is where a 1..9 GiB mapping ends.
+	 * The external DTB is loaded from the ESP; UEFI merges LK's runtime
+	 * /memory reg into this node before handing the tree to the EFI stub.
+	 * The value below is only the build-time fallback, so one image can
+	 * still describe the 4/6/8 GiB variants from the bootloader report.
 	 */
 	memory: memory@40000000 {
 		device_type = "memory";
