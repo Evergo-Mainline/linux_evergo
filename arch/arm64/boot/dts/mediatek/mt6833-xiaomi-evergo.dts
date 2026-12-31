@@ -61,7 +61,13 @@
 		 *   KMS: DRM_IOCTL_MODE_CREATE_DUMB failed: Out of memory
 		 * 256 MB is comfortable on this 8 GiB unit.
 		 */
-		bootargs = "earlycon=efifb console=ttyS0,921600n8 console=tty0 loglevel=4 ignore_loglevel keep_bootcon printk.devkmsg=on mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused regulator_ignore_unused panic=-1 watchdog_thresh=30 initcall_blacklist=exynos4_pm_init_power_domain fbcon=nodefer cma=256M cfg80211.ieee80211_regdom=CN";
+		/*
+		 * Keep the console at warning level.  ignore_loglevel/keep_bootcon
+		 * were bring-up debugging aids that made every OF: reserved mem
+		 * info line scroll across the boot screen; loglevel=4 is placed
+		 * before earlycon so early messages are filtered as well.
+		 */
+		bootargs = "loglevel=4 earlycon=efifb console=ttyS0,921600n8 console=tty0 printk.devkmsg=on mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused regulator_ignore_unused panic=-1 watchdog_thresh=30 initcall_blacklist=exynos4_pm_init_power_domain fbcon=nodefer cma=256M cfg80211.ieee80211_regdom=CN";
 		stdout-path = "serial0:921600n8";
 	};
 
